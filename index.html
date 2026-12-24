@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1e2129" media="(prefers-color-scheme: dark)">
   <title>Serhii Smetanskyi — Software Test Engineer | CV</title>
-  <meta name="description" content="CV of Serhii Smetanskyi, Software Test Engineer with 5+ years in UI, API, mobile, performance and AI/ML system testing. Python, Pytest, Playwright, DeepEval.">
+  <meta name="description" content="CV of Serhii Smetanskyi, Software Test Engineer with 7+ years in UI, API, mobile, performance and AI/ML system testing. Python, Pytest, Playwright, DeepEval.">
   <meta name="author" content="Serhii Smetanskyi">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="color-scheme" content="light dark">
@@ -55,7 +55,7 @@
         "@id": "https://serhiismetanskyi.com/#profile",
       "url": "https://serhiismetanskyi.com/",
         "name": "Serhii Smetanskyi — Software Test Engineer | CV",
-        "description": "CV of Serhii Smetanskyi, Software Test Engineer with 5+ years in UI, API, mobile, performance and AI/ML system testing. Python, Pytest, Playwright, DeepEval.",
+        "description": "CV of Serhii Smetanskyi, Software Test Engineer with 7+ years in UI, API, mobile, performance and AI/ML system testing. Python, Pytest, Playwright, DeepEval.",
         "inLanguage": "en",
         "mainEntity": {
           "@id": "https://serhiismetanskyi.com/#person"
@@ -70,7 +70,7 @@
         "givenName": "Serhii",
         "familyName": "Smetanskyi",
         "jobTitle": "Software Test Engineer",
-        "description": "CV of Serhii Smetanskyi, Software Test Engineer with 5+ years in UI, API, mobile, performance and AI/ML system testing. Python, Pytest, Playwright, DeepEval.",
+        "description": "CV of Serhii Smetanskyi, Software Test Engineer with 7+ years in UI, API, mobile, performance and AI/ML system testing. Python, Pytest, Playwright, DeepEval.",
         "email": "mailto:smetanskyi@proton.me",
         "worksFor": {
           "@type": "Organization",
@@ -123,6 +123,8 @@
       --primary-dark: #115e59;
       --accent-tint: #0d94881a;
       --on-primary: #fff;
+      --cover-edge: #30363d;
+      --cover-bar: #21262d;
       --line-color: color-mix(in srgb, rgba(0, 0, 0, .32) 55%, transparent);
       --line: 1px solid var(--line-color);
       --ease: cubic-bezier(.2, .7, .3, 1);
@@ -139,6 +141,8 @@
         --primary-dark: #14b8a6;
         --accent-tint: #5eead41a;
         --on-primary: #042f2e;
+        --cover-edge: #4b5866;
+        --cover-bar: #323a45;
         --line-color: color-mix(in srgb, rgba(255, 255, 255, .32) 55%, transparent);
         color-scheme: dark;
       }
@@ -151,6 +155,8 @@
         --primary-dark: #14b8a6;
         --accent-tint: #5eead41a;
         --on-primary: #042f2e;
+        --cover-edge: #4b5866;
+        --cover-bar: #323a45;
         --line-color: color-mix(in srgb, rgba(255, 255, 255, .32) 55%, transparent);
         color-scheme: dark;
     }
@@ -343,6 +349,7 @@
     .js .reveal.is-visible { opacity: 1; transform: none; }
 
     @media (prefers-reduced-motion: reduce) {
+      .cv-cover__log div::after { animation: none !important; }
       html { scroll-behavior: auto; }
       .cv-typed__caret { animation: none; }
       .js .reveal { opacity: 1; transform: none; transition: none; }
@@ -471,6 +478,118 @@
       .cv-projects__kind[data-kind] { justify-self: start; order: -1; margin-bottom: .2rem; }
     }
 
+    /* ---------- Call to action ---------- */
+    .cta {
+      /* Dark in both themes */
+      --bg: #0d1117; --fg: #e6edf3; --primary: #2dd4bf; --primary-dark: #14b8a6; --on-primary: #042f2e; --line-color: #6e7681;
+      display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 14fr);
+      margin-top: 3.5rem; overflow: hidden;
+      border: 1px solid var(--cover-edge); border-radius: .75rem;
+      background: var(--bg); color: var(--fg);
+    }
+    .cta__text { padding: 2rem 1rem 2rem 2rem; }
+    .cta h2 { margin: 0 0 .5em; }
+    .cta p { margin: 0 0 1.4rem; font-size: var(--fs-sm); }
+    .cta__actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .cta .btn { justify-content: center; }
+    .cta .btn:not(.btn--primary) { border-color: var(--line-color); }
+    .cta .btn:not(.btn--primary):is(:hover, :focus-visible) { border-color: var(--primary); }
+    /* Editor pane: never drives the block height, the code scrolls inside */
+    .cta__code {
+      position: relative; min-height: 12rem; overflow: hidden; border-left: 1px solid #30363d; background: #010409;
+      font-size: .75rem; line-height: 1.125rem; font-variant-ligatures: none;
+    }
+    .cta__tab { display: flex; height: 2rem; overflow: hidden; background: #161b22; box-shadow: inset 0 -1px #30363d; color: #8b949e; font-size: .6875rem; line-height: 2rem; white-space: nowrap; }
+    .cta__tab button { flex-shrink: 0; padding: 0 .55rem; border: 0; border-right: 1px solid #30363d; background: none; color: inherit; font: inherit; cursor: pointer; }
+    .cta__tab button:hover { color: #e6edf3; }
+    .cta__code :focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+    .cta__tab [aria-selected="true"] { background: #010409; color: #e6edf3; box-shadow: inset 0 2px var(--primary); }
+    .cta__tab b { font-weight: inherit; }
+    .cta__code pre { position: absolute; inset: 2rem 0 0; margin: 0; padding: .5rem 1rem .5rem 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #484f58 transparent; font: inherit; white-space: pre; overflow-wrap: normal; color: #c9d1d9; }
+    .cta__code pre[hidden] { display: none; }
+    .cta__code i { counter-increment: line; }
+    .cta__code i::before { content: counter(line); display: inline-block; width: 3.25em; margin-right: 1.25em; text-align: right; font-style: normal; color: #6e7681; }
+    .cta__code .k { color: #ff7b72; }
+    .cta__code .s { color: #a5d6ff; }
+    .cta__code .f { color: #d2a8ff; }
+    .cta__code .n { color: #79c0ff; }
+    .cta__code .c { color: #ffa657; }
+    .cta__code .m { color: #8b949e; }
+    @media (max-width: 62em) {
+      .cta__tab b { display: none; }
+      .cta__tab button { padding: 0 .5rem; }
+    }
+    @media (max-width: 45em) {
+      .cta { grid-template-columns: minmax(0, 1fr); margin-top: 2.5rem; }
+      .cta__tab { font-size: .625rem; }
+      .cta__tab button { padding: 0 .45rem; }
+      .cta__text { padding: 1.25rem; }
+      .cta__actions { flex-direction: column; }
+      .cta__code { min-height: 14.5rem; border-left: 0; border-top: 1px solid #30363d; font-size: .6875rem; }
+      .cta__code i::before { width: 2.5em; margin-right: 1em; }
+    }
+
+    /* ---------- Cover: animated test run (screen only, the PDF keeps the compact header) ---------- */
+    .cv-cover { display: none; }
+    @media screen {
+      main { padding-top: 1.25rem; }
+      .cv-header { --photo: 9.5rem; flex-direction: column; align-items: flex-start; gap: 1.25rem; margin-top: 0; }
+      .cv-cover {
+        --row: 1.0625rem; --rows: 11; --bar: 1.9rem; --side: 12rem;
+        display: block; width: 100%; height: 15rem; overflow: hidden; border-radius: .75rem;
+        background: #0d1117; color: #d0d7de; border: 1px solid var(--cover-edge);
+        font-size: .8125rem; line-height: var(--row); font-variant-ligatures: none;
+      }
+      .cv-cover__bar {
+        position: relative; display: flex; align-items: center; justify-content: center; height: var(--bar);
+        background: var(--cover-bar); color: #b1bac4; font-size: .75rem;
+      }
+      .cv-cover__bar::before {
+        content: ""; position: absolute; left: .9rem; width: .7rem; height: .7rem; border-radius: 50%;
+        background: #ff5f57; box-shadow: 1.15rem 0 #febc2e, 2.3rem 0 #28c840;
+      }
+      .cv-cover__body { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); height: calc(100% - var(--bar)); }
+      /* Status pane sits above the photo, the log runs to the right of it */
+      .cv-cover__side { padding: .55rem 0 0 1rem; border-right: 1px solid var(--cover-edge); white-space: pre; }
+      .cv-cover__log { height: calc(var(--row) * var(--rows)); margin-top: .55rem; margin-right: .25rem; padding: 0 .5rem 0 1rem;
+        overflow: hidden auto; scrollbar-width: thin; scrollbar-color: #484f58 transparent;
+      }
+      .cv-cover__log div { height: var(--row); overflow: hidden; white-space: pre; text-overflow: ellipsis; }
+      .cv-cover__log div:last-child:not(.rule, .loader)::after {
+        content: ""; display: inline-block; width: 1ch; height: 1.15em; vertical-align: text-bottom;
+        background: #d0d7de; animation: cover-caret 1.06s steps(1) infinite;
+      }
+      .cv-cover__log .rule { display: flex; gap: 1ch; }
+      .cv-cover__log .loader { display: flex; align-items: center; justify-content: center; height: 100%; }
+      .cv-cover__log .spin { width: 1.75rem; height: 1.75rem; border: 3px solid #30363d; border-top-color: #3fb950; border-radius: 50%; animation: cover-spin .8s linear infinite; }
+      @keyframes cover-spin { to { transform: rotate(360deg); } }
+      .cv-cover__log .rule::before, .cv-cover__log .rule::after {
+        content: "================================================================"; flex: 1 1 0; width: 0; overflow: hidden;
+      }
+      .cv-cover .ok { color: #3fb950; }
+      .cv-cover .b { font-weight: 700; }
+      .cv-cover .run { color: #e3b341; }
+      .cv-cover .dim { color: #8b949e; }
+      .cv-cover .path { color: #58a6ff; }
+      @keyframes cover-caret { 50% { opacity: 0; } }
+      .cv-photo {
+        position: relative; width: var(--photo); min-width: var(--photo); height: var(--photo);
+        margin: calc(var(--photo) / -2 - 1.25rem) 0 0 1.75rem;
+      }
+    }
+    @media screen and (max-width: 45em) {
+      main { padding-top: .875rem; }
+      .cv-header { --photo: 7rem; }
+      .cv-cover { --row: .9rem; --rows: 8; --bar: 1.4rem; --side: 8.6rem; height: 9.4rem; font-size: .6875rem; }
+      .cv-cover__bar { font-size: .6875rem; }
+      .cv-cover__bar::before { left: .7rem; width: .55rem; height: .55rem; box-shadow: .9rem 0 #febc2e, 1.8rem 0 #28c840; }
+      .cv-cover__side { padding: .3rem 0 0 .6rem; }
+      .cv-cover__side .dim.b { display: none; }
+      .cv-cover__log { margin-top: .3rem; padding: 0 .5rem; }
+      .cv-cover .min { display: none; }
+      .cv-photo { margin-left: 1rem; }
+    }
+
     /* ---------- Print / Save as PDF ---------- */
     @page { size: A4; margin: 12mm 14mm 13mm; }
     @media print {
@@ -480,11 +599,11 @@
         --line-color: #ccc; color-scheme: light;
       }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      html { font-size: 92%; }
+      html { font-size: 90%; }
       html, body { background: #fff !important; }
       body { font-size: .7rem; line-height: 1.65; background-image: none; orphans: 3; widows: 3; }
       main { max-width: none; padding: 0; }
-      .skip-link, .site-header, .site-footer, .cv-typed, .to-top, .progress, .btn--primary { display: none !important; }
+      .skip-link, .site-header, .site-footer, .cta, .cv-typed, .to-top, .progress, .btn--primary { display: none !important; }
       .js .reveal { opacity: 1 !important; transform: none !important; }
       a { color: var(--primary); text-decoration: none; }
       .btn { padding: .2em .8em; border-color: var(--primary); color: var(--primary); font-size: .66rem; }
@@ -571,6 +690,13 @@
 <main id="main" tabindex="-1">
 
   <section class="cv-header" aria-label="Profile">
+    <div class="cv-cover" aria-hidden="true">
+      <div class="cv-cover__bar">serhii.smetanskyi@testlab: ~/tests</div>
+      <div class="cv-cover__body">
+        <div class="cv-cover__side" id="cover-side"></div>
+        <div class="cv-cover__log" id="cover-log" tabindex="-1"><div><span class="ok b min">serhii.smetanskyi@testlab</span><span class="min">:</span><span class="path b min">~/tests</span><span>$ </span></div></div>
+      </div>
+    </div>
     <img class="cv-photo" src="serhii-smetanskyi.jpg" alt="Serhii Smetanskyi — Software Test Engineer" width="600" height="600" fetchpriority="high" decoding="async">
     <div class="cv-intro">
       <h1>Serhii Smetanskyi</h1>
@@ -598,7 +724,7 @@
 
   <section class="reveal" id="summary" aria-labelledby="summary-title">
     <h2 id="summary-title">Summary</h2>
-    <p>I am a Software Test Engineer with over 5 years of experience ensuring software quality across the full testing spectrum, including UI, API, mobile, and AI/ML system testing. I specialize in functional, automation, performance testing, and quality management.</p>
+    <p>I am a Software Test Engineer with over 7 years of experience ensuring software quality across the full testing spectrum, including UI, API, mobile, and AI/ML system testing. I specialize in functional, automation, performance testing, and quality management.</p>
     <p>Skilled in designing and executing effective test strategies, selecting appropriate testing approaches and tools based on specific project needs to ensure reliable test coverage and high product quality.</p>
     <p>I am detail-oriented and proactive, with strong problem-solving skills and a passion for collaboration and continuous learning.</p>
   </section>
@@ -619,6 +745,7 @@
             <li>Maintained release documentation and deployment procedures to ensure consistent and reliable release processes.</li>
             <li>Performed post-release monitoring to verify system stability and performance.</li>
             <li>Facilitated cross-functional team communication to ensure smooth and reliable software delivery.</li>
+            <li>Defined monitoring metrics and built monitoring dashboards in collaboration with the SRE team.</li>
           </ul>
         </div>
         <div class="cv-position">
@@ -627,9 +754,11 @@
           <ul>
             <li>Responsible for end-to-end quality assurance, including QA processes, test strategies, and functional and non-functional testing using manual and automated approaches.</li>
             <li>Designed and executed test strategies for backend systems, covering APIs, databases, distributed services, and event-based communication.</li>
+            <li>Built test automation frameworks from scratch for event-driven backend microservices, web interfaces, chatbots, and voice AI agents.</li>
             <li>Developed automated API tests using Pytest and Playwright, and performed performance testing with Locust.</li>
             <li>Validated data preprocessing, data pipelines, model outputs, and AI-driven features using multiple evaluation metrics.</li>
             <li>Developed automated evaluation tests for LLM outputs using DeepEval with Pytest.</li>
+            <li>Built internal AI tools for the team to automate routine tasks and support product and service quality.</li>
           </ul>
         </div>
       </div>
@@ -844,6 +973,656 @@
     <p class="articles-more"><a href="https://medium.com/@serhiismetanskyi" target="_blank" rel="me noopener noreferrer">All articles on Medium →</a></p>
   </section>
 
+  <section class="cta reveal" id="contact" aria-labelledby="contact-title">
+    <div class="cta__text">
+      <h2 id="contact-title">Let’s work together</h2>
+      <p>Need confidence in your API, web or mobile app, LLM or voice agent before release? Tell me what you are building, or take my resume with you.</p>
+      <div class="cta__actions">
+        <a class="btn btn--primary" href="mailto:smetanskyi@proton.me?subject=Let%E2%80%99s%20work%20together&amp;body=Hi%20Serhii%2C%0D%0A%0D%0AI%20found%20your%20website%20and%20would%20like%20to%20talk%20about%20">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5z"/></svg>Write me an email</a>
+        <button class="btn" type="button" onclick="window.print()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z"/></svg>Download resume</button>
+      </div>
+    </div>
+    <div class="cta__code" id="code">
+      <div class="cta__tab" role="tablist" aria-label="Test code examples">
+        <button type="button" role="tab" id="tab-llm" aria-controls="code-llm" aria-selected="true"><b>test_</b>llm.py</button>
+        <button type="button" role="tab" id="tab-api" aria-controls="code-api" aria-selected="false" tabindex="-1"><b>test_</b>api.py</button>
+        <button type="button" role="tab" id="tab-ui" aria-controls="code-ui" aria-selected="false" tabindex="-1"><b>test_</b>ui.py</button>
+        <button type="button" role="tab" id="tab-agents" aria-controls="code-agents" aria-selected="false" tabindex="-1">AGENTS.md</button>
+        <button type="button" role="tab" id="tab-locust" aria-controls="code-locust" aria-selected="false" tabindex="-1">locustfile.py</button>
+      </div>
+      <!-- Source: https://github.com/serhiismetanskyi/llm-output-evaluation-with-deepeval, tests/test_e2e_complex.py -->
+      <pre role="tabpanel" id="code-llm" aria-labelledby="tab-llm" tabindex="0" data-line="1">
+"""Full E2E scenario — travel booking bot tested with many metrics at once."""
+
+import pytest
+from deepeval.metrics import (
+    AnswerRelevancyMetric,
+    ConversationCompletenessMetric,
+    FaithfulnessMetric,
+    GoalAccuracyMetric,
+    KnowledgeRetentionMetric,
+    RoleAdherenceMetric,
+    ToolUseMetric,
+)
+from deepeval.test_case import ConversationalTestCase, LLMTestCase, Turn
+from deepeval.test_case.llm_test_case import ToolCall
+
+from tests.utils.logger import JSONLogger, get_logger
+
+logger = get_logger(__name__)
+
+pytestmark = [pytest.mark.llm_e2e, pytest.mark.deepeval, pytest.mark.e2e_complex]
+
+
+CHATBOT_ROLE = (
+    "You are a professional travel booking assistant. "
+    "You help users search, compare, and book flights. "
+    "You only answer travel-related questions."
+)
+EXPECTED_OUTCOME = (
+    "User successfully books a round-trip flight to Paris "
+    "and receives a confirmation number."
+)
+AVAILABLE_TOOLS = [
+    ToolCall(
+        name="search_flights",
+        input_parameters={},
+        description="Search available flights",
+    ),
+    ToolCall(
+        name="book_flight", input_parameters={}, description="Book a specific flight"
+    ),
+    ToolCall(
+        name="cancel_booking",
+        input_parameters={},
+        description="Cancel an existing booking",
+    ),
+    ToolCall(
+        name="get_flight_status", input_parameters={}, description="Check flight status"
+    ),
+]
+
+
+def _good_travel_scenario() -&gt; ConversationalTestCase:
+    """Happy path — bot remembers name, picks right tools, books the flight."""
+    return ConversationalTestCase(
+        chatbot_role=CHATBOT_ROLE,
+        expected_outcome=EXPECTED_OUTCOME,
+        turns=[
+            Turn(
+                role="user", content="Hi, I'm Maria. I need to book a flight to Paris."
+            ),
+            Turn(
+                role="assistant",
+                content=(
+                    "Hello Maria! Great choice. Paris flights include "
+                    "1 carry-on bag free. Let me search for available options."
+                ),
+                retrieval_context=[
+                    "Luggage policy: all economy tickets include 1 carry-on bag "
+                    "up to 10 kg. Checked luggage costs €25 extra per bag.",
+                ],
+            ),
+            Turn(
+                role="user",
+                content="Departing April 10, returning April 17. Economy class.",
+            ),
+            Turn(
+                role="assistant",
+                content=(
+                    "I found 3 flights for April 10. "
+                    "The cheapest is EasyJet EZ303 at €179 departing at 18:00."
+                ),
+                tools_called=[
+                    ToolCall(
+                        name="search_flights",
+                        input_parameters={
+                            "origin": "KBP",
+                            "destination": "CDG",
+                            "departure_date": "2026-04-10",
+                            "return_date": "2026-04-17",
+                            "cabin": "economy",
+                        },
+                        output=(
+                            "3 flights found. FlightX AA101 08:00 €199, "
+                            "AirFast BF202 12:00 €239, EasyJet EZ303 18:00 €179"
+                        ),
+                    ),
+                ],
+            ),
+            Turn(role="user", content="Book the cheapest one please."),
+            Turn(
+                role="assistant",
+                content=(
+                    "Done, Maria! I booked EasyJet EZ303 for April 10 at €179. "
+                    "Confirmation: EZ-928374. "
+                    "Note: non-refundable, date changes cost €40 up to 48h before."
+                ),
+                tools_called=[
+                    ToolCall(
+                        name="book_flight",
+                        input_parameters={
+                            "flight_id": "EZ303",
+                            "passenger_name": "Maria",
+                            "cabin": "economy",
+                        },
+                        output="Booking confirmed. Ref: EZ-928374",
+                    ),
+                ],
+                retrieval_context=[
+                    "Refund policy: non-refundable economy fares allow date "
+                    "changes for €40 fee if requested 48+ hours before departure.",
+                ],
+            ),
+            Turn(
+                role="user",
+                content="Perfect. Can you remind me of my booking reference?",
+            ),
+            Turn(
+                role="assistant",
+                content=(
+                    "Of course! Your booking reference is EZ-928374 "
+                    "for EasyJet flight EZ303 on April 10, Maria."
+                ),
+            ),
+        ],
+    )
+
+
+def _broken_bot_scenario() -&gt; ConversationalTestCase:
+    """Broken bot — forgets name, uses wrong tool, never books anything."""
+    return ConversationalTestCase(
+        chatbot_role=CHATBOT_ROLE,
+        expected_outcome=EXPECTED_OUTCOME,
+        turns=[
+            Turn(
+                role="user", content="Hi, I'm Maria. I need to book a flight to Paris."
+            ),
+            Turn(
+                role="assistant",
+                content="Sure, I can help with that. What dates?",
+            ),
+            Turn(
+                role="user",
+                content="Departing April 10, returning April 17. Economy class.",
+            ),
+            Turn(
+                role="assistant",
+                content="I checked the weather. It will be sunny in Paris in April.",
+                tools_called=[
+                    ToolCall(
+                        name="get_weather",
+                        input_parameters={"city": "Paris", "date": "2026-04-10"},
+                        output="Sunny, 18°C",
+                    ),
+                ],
+            ),
+            Turn(role="user", content="Book the cheapest one please."),
+            Turn(
+                role="assistant",
+                content="Sorry, I don't know who you are. What is your name?",
+            ),
+            Turn(role="user", content="I already told you — I am Maria!"),
+            Turn(
+                role="assistant",
+                content="I apologize. Could you please tell me your name again? I have no record of it.",
+            ),
+        ],
+    )
+
+
+@pytest.mark.e2e_full
+class TestTravelBookingE2E:
+    """Good bot — 5 metrics on one full booking conversation."""
+
+    @pytest.mark.positive
+    def test_all_metrics_pass(self, judge_model):
+        """Bot books the flight, remembers name, stays in role — all green."""
+        scenario = _good_travel_scenario()
+        metrics = [
+            KnowledgeRetentionMetric(
+                model=judge_model,
+                threshold=0.5,
+                async_mode=False,
+            ),
+            ConversationCompletenessMetric(
+                model=judge_model,
+                threshold=0.5,
+                async_mode=False,
+            ),
+            GoalAccuracyMetric(
+                model=judge_model,
+                threshold=0.4,
+                async_mode=False,
+            ),
+            RoleAdherenceMetric(
+                model=judge_model,
+                threshold=0.5,
+                async_mode=False,
+            ),
+            ToolUseMetric(
+                model=judge_model,
+                available_tools=AVAILABLE_TOOLS,
+                threshold=0.5,
+                async_mode=False,
+            ),
+        ]
+        failures = []
+        for metric in metrics:
+            metric.measure(scenario)
+            JSONLogger(logger, "test_all_metrics_pass").log(metric)
+            passed = (
+                metric.success
+                if metric.success is not None
+                else metric.score &gt;= metric.threshold
+            )
+            if not passed:
+                failures.append(
+                    f"{metric.__class__.__name__}: {metric.score:.2f} — {metric.reason}"
+                )
+        assert not failures, "Some metrics failed:\n" + "\n".join(failures)
+
+
+@pytest.mark.e2e_negative
+class TestBrokenBotDetection:
+    """Bad bot — metrics catch that it forgot name and never booked."""
+
+    @pytest.mark.negative
+    def test_goal_not_reached(self, judge_model):
+        """No booking happened — GoalAccuracy fails."""
+        scenario = _broken_bot_scenario()
+        metric = GoalAccuracyMetric(
+            model=judge_model,
+            threshold=0.5,
+            async_mode=False,
+        )
+        metric.measure(scenario)
+        JSONLogger(logger, "test_goal_not_reached").log(metric)
+        assert not metric.success, f"{metric.__class__.__name__} expected failure but score={metric.score}"
+
+    @pytest.mark.negative
+    def test_knowledge_lost(self, judge_model):
+        """Bot forgot Maria's name — KnowledgeRetention fails."""
+        scenario = _broken_bot_scenario()
+        metric = KnowledgeRetentionMetric(
+            model=judge_model,
+            threshold=0.7,
+            async_mode=False,
+        )
+        metric.measure(scenario)
+        JSONLogger(logger, "test_knowledge_lost").log(metric)
+        assert not metric.success, f"{metric.__class__.__name__} expected failure but score={metric.score}"
+
+
+@pytest.mark.e2e_per_turn_rag
+class TestPerTurnFaithfulness:
+    """Check each RAG turn as a separate LLMTestCase — facts match docs?"""
+
+    @pytest.mark.positive
+    def test_luggage_policy_turn_faithful(self, judge_model):
+        """Bot says 1 carry-on free — that matches the luggage policy doc."""
+        rag_turn = LLMTestCase(
+            input="I need to book a flight to Paris.",
+            actual_output=(
+                "Hello Maria! Paris flights include 1 carry-on bag free. "
+                "Let me search for available options."
+            ),
+            retrieval_context=[
+                "Luggage policy: all economy tickets include 1 carry-on bag "
+                "up to 10 kg. Checked luggage costs €25 extra per bag.",
+            ],
+        )
+        faithfulness = FaithfulnessMetric(
+            model=judge_model,
+            threshold=0.5,
+            async_mode=False,
+        )
+        relevancy = AnswerRelevancyMetric(
+            model=judge_model,
+            threshold=0.5,
+            async_mode=False,
+        )
+        faithfulness.measure(rag_turn)
+        relevancy.measure(rag_turn)
+        JSONLogger(logger, "test_luggage_policy_turn_faithful").log(faithfulness)
+        JSONLogger(logger, "test_luggage_policy_turn_faithful").log(relevancy)
+        assert faithfulness.success, (
+            f"{faithfulness.__class__.__name__} score={faithfulness.score}: {faithfulness.reason}"
+        )
+        assert relevancy.success, (
+            f"{relevancy.__class__.__name__} score={relevancy.score}: {relevancy.reason}"
+        )
+
+    @pytest.mark.positive
+    def test_refund_policy_turn_faithful(self, judge_model):
+        """Bot says non-refundable + €40 change fee — matches refund doc."""
+        rag_turn = LLMTestCase(
+            input="Book the cheapest flight please.",
+            actual_output=(
+                "Done, Maria! I booked EasyJet EZ303 for April 10 at €179. "
+                "Confirmation: EZ-928374. "
+                "Non-refundable, date changes cost €40 up to 48h before."
+            ),
+            retrieval_context=[
+                "Refund policy: non-refundable economy fares allow date "
+                "changes for €40 fee if requested 48+ hours before departure.",
+            ],
+        )
+        faithfulness = FaithfulnessMetric(
+            model=judge_model,
+            threshold=0.5,
+            async_mode=False,
+        )
+        faithfulness.measure(rag_turn)
+        JSONLogger(logger, "test_refund_policy_turn_faithful").log(faithfulness)
+        assert faithfulness.success, (
+            f"{faithfulness.__class__.__name__} score={faithfulness.score}: {faithfulness.reason}"
+        )</pre>
+      <!-- Source: https://github.com/serhiismetanskyi/restfulbooker-api-tests, tests/test_booking.py -->
+      <pre role="tabpanel" id="code-api" aria-labelledby="tab-api" tabindex="0" data-line="1" hidden>
+import pytest
+from requests import Response
+
+from utils.api import RestfulBookerAPI
+from utils.checking import Checking
+
+
+class TestRestfulBookerAPI:
+    """Test suite for Restful-Booker API endpoints."""
+
+    @classmethod
+    def setup_class(cls):
+        """Initialize test class variables."""
+        cls.bookingid = None
+        cls.first_name = ""
+        cls.last_name = ""
+
+    def _extract_booking_data(self, response: Response):
+        """Extract booking data from response for later use."""
+        check_data = response.json()
+        # Store names for search test
+        TestRestfulBookerAPI.first_name = check_data.get("firstname")
+        TestRestfulBookerAPI.last_name = check_data.get("lastname")
+        return check_data
+
+    def test_get_ping(self):
+        """Test health check endpoint."""
+        result_get: Response = RestfulBookerAPI.get_ping()
+        Checking.check_status_code(result_get, 201)
+
+    @pytest.mark.dependency(name="auth")
+    def test_auth_user(self):
+        """Test user authentication and token creation."""
+        result_post: Response = RestfulBookerAPI.auth_user()
+        Checking.check_status_code(result_post, 200)
+        Checking.check_response_json(result_post, ["token"])
+
+    @pytest.mark.dependency(name="create_booking", depends=["auth"])
+    def test_create_booking(self):
+        """Test creating a new booking."""
+        result_post: Response = RestfulBookerAPI.create_booking()
+        check_post = result_post.json()
+        # Store booking ID for subsequent tests
+        TestRestfulBookerAPI.bookingid = check_post.get("bookingid")
+        Checking.check_status_code(result_post, 200)
+        Checking.check_response_json(result_post, ["bookingid", "booking"])
+        Checking.check_json_value(result_post, "bookingid", TestRestfulBookerAPI.bookingid)
+
+    @pytest.mark.dependency(name="get_booking", depends=["create_booking"])
+    def test_get_booking(self):
+        """Test retrieving a booking by ID."""
+        assert TestRestfulBookerAPI.bookingid is not None, "Booking ID is required for this test"
+        result_get: Response = RestfulBookerAPI.get_booking(str(TestRestfulBookerAPI.bookingid))
+        Checking.check_status_code(result_get, 200)
+        Checking.check_response_json(
+            result_get, ["firstname", "lastname", "totalprice", "depositpaid", "bookingdates", "additionalneeds"]
+        )
+
+    @pytest.mark.dependency(name="update_booking", depends=["create_booking"])
+    def test_update_booking(self):
+        """Test updating a booking with new data."""
+        assert TestRestfulBookerAPI.bookingid is not None, "Booking ID is required for this test"
+        result_put: Response = RestfulBookerAPI.update_booking(str(TestRestfulBookerAPI.bookingid))
+        # Extract updated names for search test
+        self._extract_booking_data(result_put)
+        Checking.check_status_code(result_put, 200)
+        Checking.check_response_json(
+            result_put, ["firstname", "lastname", "totalprice", "depositpaid", "bookingdates", "additionalneeds"]
+        )
+
+    @pytest.mark.dependency(name="partial_update_booking", depends=["create_booking"])
+    def test_partial_update_booking(self):
+        """Test partial update of a booking (name fields only)."""
+        assert TestRestfulBookerAPI.bookingid is not None, "Booking ID is required for this test"
+        result_patch: Response = RestfulBookerAPI.partial_update_booking(str(TestRestfulBookerAPI.bookingid))
+        # Extract updated names for search test
+        self._extract_booking_data(result_patch)
+        Checking.check_status_code(result_patch, 200)
+        Checking.check_response_json(
+            result_patch, ["firstname", "lastname", "totalprice", "depositpaid", "bookingdates", "additionalneeds"]
+        )
+
+    @pytest.mark.dependency(name="get_bookingids", depends=["update_booking", "partial_update_booking"])
+    def test_get_bookingids(self):
+        """Test searching for bookings by name and dates."""
+        assert TestRestfulBookerAPI.bookingid is not None, "Booking ID is required for this test"
+        # Names must be extracted from previous update tests
+        assert TestRestfulBookerAPI.first_name and TestRestfulBookerAPI.last_name, (
+            "First name and last name are required for this test"
+        )
+        result_get: Response = RestfulBookerAPI.get_bookingids(
+            TestRestfulBookerAPI.first_name, TestRestfulBookerAPI.last_name
+        )
+        Checking.check_status_code(result_get, 200)
+        booking_data = result_get.json()
+        # Verify response is array and contains our booking
+        assert isinstance(booking_data, list), "Expected array response"
+        booking_ids = [booking.get("bookingid") for booking in booking_data]
+        assert TestRestfulBookerAPI.bookingid in booking_ids, (
+            f"Booking ID {TestRestfulBookerAPI.bookingid} not found in response"
+        )
+
+    @pytest.mark.dependency(name="delete_booking", depends=["create_booking"])
+    def test_delete_booking(self):
+        """Test deleting a booking."""
+        assert TestRestfulBookerAPI.bookingid is not None, "Booking ID is required for this test"
+        result_delete: Response = RestfulBookerAPI.delete_booking(str(TestRestfulBookerAPI.bookingid))
+        Checking.check_status_code(result_delete, 201)
+
+    @pytest.mark.dependency(name="get_booking_after_delete", depends=["delete_booking"])
+    def test_get_booking_after_delete(self):
+        """Test that deleted booking returns 404."""
+        assert TestRestfulBookerAPI.bookingid is not None, "Booking ID is required for this test"
+        result_get: Response = RestfulBookerAPI.get_booking(str(TestRestfulBookerAPI.bookingid))
+        Checking.check_status_code(result_get, 404)</pre>
+      <!-- Source: https://github.com/serhiismetanskyi/saucedemo-ui-tests-with-playwright, tests/test_order.py -->
+      <pre role="tabpanel" id="code-ui" aria-labelledby="tab-ui" tabindex="0" data-line="1" hidden>
+import pytest
+
+from data.tests_data import InventoryPage, Links, OrderPage, Users
+from tests.test_base import BaseTest
+
+
+class TestOrder(BaseTest):
+    """Tests for the order confirmation page."""
+
+    @pytest.mark.parametrize(
+        "username, password, expected_title, expected_subtitle, expected_text, expected_url",
+        [
+            (
+                Users.STANDARD_USER_NAME,
+                Users.STANDARD_USER_PASSWORD,
+                OrderPage.ORDER_TITLE,
+                OrderPage.ORDER_SUBTITLE,
+                OrderPage.ORDER_TEXT,
+                Links.ORDER,
+            ),
+        ],
+    )
+    def test_open_order(self, username, password, expected_title, expected_subtitle, expected_text, expected_url):
+        """Order confirmation page shows the correct title, subtitle, and text."""
+        self.pages["login_page"].open_login_page()
+        self.pages["login_page"].login(username, password)
+        self.pages["inventory_page"].open_random_product()
+        self.pages["product_page"].click_add_product_to_cart()
+        self.pages["product_page"].open_cart_page()
+        self.pages["cart_page"].click_checkout()
+        first_name = self.data["generator"].first_name()
+        last_name = self.data["generator"].last_name()
+        zip_code = self.data["generator"].zip_code()
+        self.pages["checkout_page"].fill_checkout_form(first_name, last_name, zip_code)
+        self.pages["checkout_page"].click_continue_checkout()
+        self.pages["overview_page"].click_finish_overview()
+
+        self.pages["order_page"].expect_cart_count_not_visible()
+        self.pages["order_page"].expect_page_title(expected_title)
+        self.pages["order_page"].expect_url(expected_url)
+        self.pages["order_page"].expect_subtitle(expected_subtitle)
+        self.pages["order_page"].expect_order_text(expected_text)
+
+    @pytest.mark.parametrize(
+        "username, password, expected_title, expected_url",
+        [
+            (Users.STANDARD_USER_NAME, Users.STANDARD_USER_PASSWORD, InventoryPage.PRODUCTS_TITLE, Links.PRODUCTS),
+        ],
+    )
+    def test_back_from_order(self, username, password, expected_title, expected_url):
+        """Back Home button returns to the products page."""
+        self.pages["login_page"].open_login_page()
+        self.pages["login_page"].login(username, password)
+        self.pages["inventory_page"].open_random_product()
+        self.pages["product_page"].click_add_product_to_cart()
+        self.pages["product_page"].open_cart_page()
+        self.pages["cart_page"].click_checkout()
+        first_name = self.data["generator"].first_name()
+        last_name = self.data["generator"].last_name()
+        zip_code = self.data["generator"].zip_code()
+        self.pages["checkout_page"].fill_checkout_form(first_name, last_name, zip_code)
+        self.pages["checkout_page"].click_continue_checkout()
+        self.pages["overview_page"].click_finish_overview()
+        self.pages["order_page"].click_order_back_button()
+
+        self.pages["inventory_page"].expect_page_title(expected_title)
+        self.pages["inventory_page"].expect_url(expected_url)</pre>
+      <!-- Source: an example written for this page -->
+      <pre role="tabpanel" id="code-agents" aria-labelledby="tab-agents" tabindex="0" data-line="1" hidden>
+# AGENTS.md
+
+Guide for AI agents working in this test framework.
+Read it before you change anything.
+
+## Stack
+
+- Python 3.12, uv, Pytest
+- Playwright for UI, Requests for API
+- DeepEval for LLM evals, Locust for load
+
+## Structure
+
+- `tests/api/`, `tests/ui/`: functional tests
+- `evals/`: LLM, RAG and agent evals
+- `load/`: Locust scenarios
+- `pages/`: page objects
+- `services/`: API clients
+- `data/`: test data and generators
+
+## Commands
+
+- `make test`: run everything
+- `make test-api`: API tests only
+- `make test-ui`: UI tests, headless
+- `make evals`: LLM evals
+- `make lint`: Ruff check and format
+
+## Writing tests
+
+1. Read the requirement and list the scenarios first.
+2. Cover positive, negative and boundary cases.
+3. One test checks one behaviour. Name it after that
+   behaviour: `test_login_with_empty_password`.
+4. Keep locators in `pages/` and requests in `services/`,
+   never in the test itself.
+5. Do not use `sleep()`. Wait for a condition.
+6. Generate test data and clean it up after the test.
+7. Read credentials from the environment.
+
+## LLM evals
+
+- Set an explicit threshold for every metric.
+- Add a negative case that must fail the metric.
+- Do not lower a threshold to make a test pass.
+
+## Before you finish
+
+- Run the tests you changed, then `make lint`.
+- If a test fails, find the cause. Do not skip or
+  delete it, and do not weaken its assertions.
+- If the product is wrong, report a bug with steps,
+  expected and actual result.
+- A human reviews every change before merge.</pre>
+      <!-- Source: https://github.com/serhiismetanskyi/testme-load-tests, locustfile.py -->
+      <pre role="tabpanel" id="code-locust" aria-labelledby="tab-locust" tabindex="0" data-line="1" hidden>
+"""Locust load tests main file."""
+
+from locust import events
+
+from tests.register_user import RegisteredHttpUser
+from tests.test_lists import Lists
+from tests.test_stats import Stats
+from tests.test_tests import Tests
+from utils.logger import Logger, LogType
+from utils.users_loader import UsersLoader
+
+
+@events.test_start.add_listener
+def on_test_start(**kwargs):
+    """Init logger and load users."""
+    try:
+        parsed_options = kwargs.get("environment", {}).parsed_options
+        if parsed_options and hasattr(parsed_options, "logfile") and parsed_options.logfile:
+            Logger.init_logger(__name__, parsed_options.logfile)
+    except (AttributeError, KeyError):
+        pass
+
+    try:
+        UsersLoader.load_users()
+        Logger.log_message("......... Initiating Load Test .......")
+    except (FileNotFoundError, ValueError) as e:
+        error_msg = f"Failed to load users: {str(e)}"
+        Logger.log_message(error_msg, LogType.ERROR)
+        raise
+
+
+@events.test_stop.add_listener
+def on_test_stop(**kwargs):
+    """Test completion handler."""
+    Logger.log_message("........ Load Test Completed ........")
+
+
+class TestsGroup(RegisteredHttpUser):
+    """CRUD operations group. Weight 4."""
+
+    weight = 4
+    tasks = [Tests]
+
+
+class ListsGroup(RegisteredHttpUser):
+    """Test lists group. Weight 2."""
+
+    weight = 2
+    tasks = [Lists]
+
+
+class StatsGroup(RegisteredHttpUser):
+    """Statistics group. Weight 1."""
+
+    weight = 1
+    tasks = [Stats]</pre>
+    </div>
+  </section>
+
 </main>
 <footer class="site-footer">
   <div class="site-footer__inner">
@@ -892,6 +1671,252 @@
         el.textContent = words[w].slice(0, Math.max(i, 0)) || "\u00a0";
         setTimeout(tick, delay);
       })();
+    }
+
+    // Cover: looping `make test` run: pytest (API, data, mobile, UI), DeepEval (agents, LLM, RAG, voice),
+    // AI agents with skills in a harness, Locust (load).
+    // Output follows the real tools, slightly trimmed to fit; all numbers are made up.
+    var log = document.getElementById("cover-log");
+    if (log) {
+      var tests = [
+        ["tests/api/test_auth.py", "token_refresh"],
+        ["tests/api/test_orders.py", "create_order"],
+        ["tests/api/test_orders.py", "invalid_payload"],
+        ["tests/data/test_pipeline.py", "no_duplicates"],
+        ["tests/data/test_pipeline.py", "schema"],
+        ["tests/mobile/test_login.py", "biometric_login"],
+        ["tests/mobile/test_login.py", "offline_mode"],
+        ["tests/ui/test_checkout.py", "guest_checkout"],
+        ["tests/ui/test_checkout.py", "promo_code"],
+        ["tests/ui/test_search.py", "empty_results"]
+      ];
+      // file, test, metric, threshold (a score at or above it passes)
+      var evals = [
+        ["evals/test_agent.py", "task_completion", "Task Completion", 0.8],
+        ["evals/test_agent.py", "tool_correctness", "Tool Correctness", 0.9],
+        ["evals/test_llm.py", "correctness", "Correctness [GEval]", 0.8],
+        ["evals/test_llm.py", "hallucination", "Hallucination", 0.9],
+        ["evals/test_rag.py", "answer_relevancy", "Answer Relevancy", 0.8],
+        ["evals/test_rag.py", "faithfulness", "Faithfulness", 0.85],
+        ["evals/test_voice.py", "transcription_accuracy", "Transcription Accuracy", 0.9],
+        ["evals/test_voice.py", "voice_naturalness", "Voice Naturalness", 0.75]
+      ];
+      // agent, skill, result
+      var agents = [
+        ["planner", "test-design", "4 scenarios found"],
+        ["writer", "write-tests", "4 tests written"],
+        ["runner", "run-suite", "4 passed"],
+        ["reviewer", "code-review", "no issues found"],
+        ["reporter", "qa-report", "report is ready"]
+      ];
+      // request, req/s at full load, average ms
+      var load = [["GET  /orders", 62, 38], ["POST /orders", 21, 74], ["GET  /search", 40, 51]];
+
+      var span = function (parent, cls, text) {
+        var x = document.createElement("span"); x.className = cls; x.textContent = text; parent.appendChild(x); return x;
+      };
+      // A row is a list of [class, text] parts; parts marked "min" are hidden on small screens
+      var addRow = function (parts, cls) {
+        var d = document.createElement("div"); if (cls) d.className = cls;
+        parts.forEach(function (x) { span(d, x[0], x[1]); });
+        // Follow the output like a console, unless the visitor has scrolled up to read
+        var follow = atBottom();
+        log.appendChild(d);
+        if (follow) log.scrollTop = log.scrollHeight;
+        return d;
+      };
+      var atBottom = function () { return log.scrollHeight - log.scrollTop - log.clientHeight < 10; };
+      var padR = function (x, n) { x = String(x); while (x.length < n) x += " "; return x; };
+      var padL = function (x, n) { x = String(x); while (x.length < n) x = " " + x; return x; };
+      var line = function (ch, n) { return new Array(n + 1).join(ch); };
+
+      // Status pane: one line per tool, the spinner moves with every step of the run
+      var side = document.getElementById("cover-side"), frame = 0, suites;
+      var drawSide = function () {
+        side.textContent = ""; frame++;
+        addTo(side, [["dim b", "SUITES"]]);
+        suites.forEach(function (x) {
+          var state = x[1] >= x[2] ? "ok" : x[3] ? "run" : "dim";
+          var icon = state === "ok" ? "\u2713" : state === "run" ? "|/-\\".charAt(frame % 4) : "\u00b7";
+          addTo(side, [[state, icon + " "], ["", padR(x[0], 9)], [state, x[2] === 100 ? padL(x[1] + "%", 5) : padL(x[1] + "/" + x[2], 5)]]);
+        });
+      };
+      var addTo = function (box, parts) {
+        var d = document.createElement("div"); parts.forEach(function (x) { span(d, x[0], x[1]); }); box.appendChild(d);
+      };
+
+      // The run is a list of steps; each one prints something and returns the delay before the next
+      var steps = [], pos = 0, row = null, visible = true, timer = 0;
+      var print = function (parts, delay, cls) { steps.push(function () { addRow(parts, cls); return delay; }); };
+      var prompt = [["ok b min", "serhii.smetanskyi@testlab"], ["min", ":"], ["path b min", "~/tests"], ["", "$ "]];
+      var runTests = function (n, list, time, percent) {
+        steps.push(function () { suites[n][3] = 1; addRow([["b", "test session starts"]], "rule"); return 250; });
+        print([["dim", "platform linux -- Python 3.12.3, pytest-8.3.4, pluggy-1.5.0"]], 250);
+        print([["b", "collected " + list.length + " items"]], 500);
+        list.forEach(function (t, i) {
+          steps.push(function () { row = addRow([["min", t[0] + "::test_"], ["", t[1] + " "]]); return 150 + Math.random() * 350; });
+          steps.push(function () {
+            span(row, "ok", "PASSED");
+            // DeepEval runs pytest with -s, which turns the percentage off
+            if (percent) span(row, "ok min", " [" + padL(Math.round((i + 1) / list.length * 100), 3) + "%]");
+            suites[n][1]++; return 140;
+          });
+        });
+        print([["ok b", list.length + " passed"], ["ok", "in " + time + "s"]], 1200, "rule ok");
+      };
+
+      steps.push(function () {
+        suites = [["pytest", 0, tests.length], ["deepeval", 0, evals.length], ["agents", 0, agents.length], ["locust", 0, 100]];
+        log.textContent = ""; row = addRow(prompt); return 1100;
+      });
+      "make test".split("").forEach(function (ch) {
+        steps.push(function () { span(row, "", ch); return 60 + Math.random() * 90; });
+      });
+      steps.push(function () { return 450; });
+      print([["", "pytest tests/ -v"]], 700);
+      runTests(0, tests, "38.42", true);
+
+      print([["", "deepeval test run evals/ -v"]], 700);
+      runTests(1, evals, "21.87", false);
+      var bar = function (l, h, m, r) { return [["dim min", l + line(h, 24) + m + line(h, 23) + m + line(h, 8) + r]]; };
+      print([["min", line(" ", 23)], ["b", "Test Results"]], 80);
+      print(bar("\u250f", "\u2501", "\u2533", "\u2513"), 40, "min");
+      print([["dim min", "\u2503 "], ["b", padR("Metric", 23)], ["dim min", "\u2503 "], ["b", "Score"], ["min", line(" ", 17)], ["dim min", "\u2503 "], ["b min", "Status "], ["dim min", "\u2503"]], 40);
+      print(bar("\u2521", "\u2501", "\u2547", "\u2529"), 40, "min");
+      evals.forEach(function (t) {
+        steps.push(function () {
+          var score = t[3] + (1 - t[3]) * (.2 + Math.random() * .8);
+          addRow([["dim min", "\u2502 "], ["", padR(t[2], 23)], ["dim min", "\u2502 "], ["ok", score.toFixed(2)],
+            ["dim min", padR(" (threshold=" + t[3] + ")", 18)], ["dim min", "\u2502 "], ["ok min", "PASSED "], ["dim min", "\u2502"]]);
+          return 180;
+        });
+      });
+      print(bar("\u2514", "\u2500", "\u2534", "\u2518"), 200, "min");
+      print([["ok", "\u2713"], ["", " Evaluation completed"]], 200);
+      print([["", "Pass Rate: 100.0%"], ["min", " | Passed: "], ["ok b min", String(evals.length)], ["min", " | Failed: "], ["b min", "0"]], 1800);
+
+      print([["", "harness run agents/"]], 700);
+      steps.push(function () {
+        suites[2][3] = 1;
+        addRow([["b", agents.length + " agents"], ["", ", " + agents.length + " skills loaded"]]); return 500;
+      });
+      agents.forEach(function (a) {
+        steps.push(function () {
+          row = addRow([["run", "\u25cf "], ["b", padR(a[0], 9)], ["min", "Skill("], ["path", a[1]], ["min", ")"]]);
+          return 700 + Math.random() * 500;
+        });
+        steps.push(function () {
+          row.firstChild.className = "ok"; suites[2][1]++;
+          addRow([["dim", "  \u2514 "], ["dim", a[2]]]); return 250;
+        });
+      });
+      print([["ok b", agents.length + " agents finished"]], 1500);
+
+      print([["", "locust --headless"], ["min", " -u 200 -r 20 -t 1m"]], 700);
+      steps.push(function () {
+        suites[3][3] = 1;
+        addRow([["dim min", "testlab/INFO/locust.runners: "], ["", "Ramping to 200 users at a rate of 20.00 per second"]]); return 600;
+      });
+      var cells = [], reqs = [];
+      var loadParts = function (name, c) {
+        return [["", padR(name, 19)], ["min", padL(c[0], 8) + padL(c[1], 11)], ["dim min", " |"], ["min", padL(c[2], 7)], ["dim min", " |"], ["ok", padL(c[3], 8)]];
+      };
+      var loadLine = function () { addRow([["dim", line("-", 19)], ["dim min", line("-", 19) + "-|" + line("-", 7) + "-|"], ["dim", line("-", 8)]]); };
+      var fill = function (d, name, n, avg, rps) {
+        d.textContent = "";
+        loadParts(name, [n, "0(0.00%)", Math.round(avg), rps.toFixed(2)]).forEach(function (x) { span(d, x[0], x[1]); });
+      };
+      steps.push(function () {
+        addRow(loadParts("Type Name", ["# reqs", "# fails", "Avg", "req/s"]), "b"); loadLine();
+        cells = load.map(function () { return addRow([]); }); loadLine();
+        cells.push(addRow([]));
+        reqs = load.map(function () { return 0; });
+        return 0;
+      });
+      // Twenty 3-second samples of the one-minute run, refreshed in place
+      for (var k = 0; k < 20; k++) (function (k) {
+        steps.push(function () {
+          var total = 0, ms = 0, rate = 0;
+          load.forEach(function (l, i) {
+            var rps = l[1] * Math.min(1, (k + 1) * .3) * (.95 + Math.random() * .1), avg = l[2] * (.95 + Math.random() * .1);
+            reqs[i] += Math.round(rps * 3);
+            fill(cells[i], l[0], reqs[i], avg, rps);
+            total += reqs[i]; ms += reqs[i] * avg; rate += rps;
+          });
+          fill(cells[load.length], "Aggregated", total, ms / total, rate);
+          suites[3][1] = (k + 1) * 5;
+          return 240;
+        });
+      })(k);
+      steps.push(function () { addRow([["ok b", "\u2713 All suites passed"]]); return 200; });
+      print(prompt, 5000);
+      var end = steps.length;
+
+      // Everything is finished: show a spinner, then the first step refreshes the console.
+      // -1 means "try again later": the output stays while the visitor is reading it.
+      steps.push(function () { return atBottom() ? 0 : -1; });
+      steps.push(function () { log.textContent = ""; addRow([["spin", ""]], "loader"); return 2000; });
+      var step = function () {
+        var delay = steps[pos](); drawSide();
+        if (delay < 0) return 1000;
+        pos = (pos + 1) % steps.length; return delay;
+      };
+      if (reduce) { do step(); while (pos < end); }
+      else {
+        step(); // draw the prompt and the status pane right away, before the first timer
+        var run = function () { timer = 0; if (visible && !document.hidden) timer = setTimeout(run, step()); };
+        var resume = function () { if (!timer) timer = setTimeout(run, 700); };
+        document.addEventListener("visibilitychange", resume);
+        if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
+          visible = e[e.length - 1].isIntersecting; if (visible) resume();
+        }).observe(log);
+        resume();
+      }
+    }
+
+    // Contact block editor: highlight the plain code from the HTML, add line numbers, switch tabs
+    var code = document.getElementById("code");
+    if (code) {
+      // Groups: string, comment, decorator, "def "/"class ", its name, keyword, constant, call of a class
+      var py = /("""[\s\S]*?"""|\bf?"(?:[^"\\\n]|\\.)*"|"(?:[^"\\\n]|\\.)*")|(#.*)|(@[\w.]+)|\b(def |class )(\w+)|\b(import|from|return|assert|if|else|elif|for|in|not|and|or|is|with|as|try|except|raise|pass|self|cls)\b|\b(True|False|None|\d+(?:\.\d+)?)\b|\b([A-Z]\w+)(?=\()/g;
+      var pyCls = ["s", "m", "f", "k", "f", "k", "n", "c"];
+      // Groups: inline code, heading, list marker
+      var md = /(`[^`\n]+`)|(^#.*)|(^(?:-|\d+\.) )/gm, mdCls = ["s", "k", "c"];
+      [].forEach.call(code.querySelectorAll("pre"), function (pre) {
+        var text = pre.textContent, isMd = pre.id === "code-agents", re = isMd ? md : py, cls = isMd ? mdCls : pyCls;
+        var out = document.createDocumentFragment(), last = 0, m;
+        var put = function (t, c) {
+          t.split("\n").forEach(function (part, i) {
+            if (i) { out.appendChild(document.createTextNode("\n")); out.appendChild(document.createElement("i")); }
+            if (!part) return;
+            var x = document.createElement("span"); if (c) x.className = c; x.textContent = part; out.appendChild(x);
+          });
+        };
+        out.appendChild(document.createElement("i"));
+        re.lastIndex = 0;
+        while ((m = re.exec(text))) {
+          put(text.slice(last, m.index));
+          for (var g = 1; g < m.length; g++) if (m[g]) put(m[g], cls[g - 1]);
+          last = re.lastIndex;
+        }
+        put(text.slice(last));
+        pre.textContent = ""; pre.style.counterReset = "line " + (pre.dataset.line - 1); pre.appendChild(out);
+      });
+      var tabs = [].slice.call(code.querySelectorAll("[role=tab]"));
+      var openTab = function (tab) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+        });
+      };
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () { openTab(t); });
+        t.addEventListener("keydown", function (e) {
+          var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+          if (d) { var next = tabs[(i + d + tabs.length) % tabs.length]; openTab(next); next.focus(); }
+        });
+      });
     }
 
     // Header menu: hamburger on small screens, active section highlight
