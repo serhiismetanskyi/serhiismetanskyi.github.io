@@ -735,7 +735,7 @@
       <div class="cv-entry">
         <div class="cv-logo">N</div>
         <h3>Namecheap</h3>
-        <p class="cv-meta">Apr 2023 – Present · 2 positions</p>
+        <p class="cv-meta">Apr 2023 – Present · 2 positions · <span data-since="2023-04">3 yrs 9 mos</span></p>
         <div class="cv-position">
           <h4>Release Coordinator in ML Team</h4>
           <p class="cv-date">Jul 2023 – Present</p>
@@ -765,7 +765,7 @@
       <div class="cv-entry">
         <div class="cv-logo">aS</div>
         <h3>airSlate</h3>
-        <p class="cv-meta">Jun 2022 – Apr 2023</p>
+        <p class="cv-meta">Jun 2022 – Apr 2023 · 11 mos</p>
         <div class="cv-position">
           <h4>QA Engineer</h4>
           <p class="cv-date">Jun 2022 – Apr 2023</p>
@@ -781,7 +781,7 @@
       <div class="cv-entry">
         <div class="cv-logo">sX</div>
         <h3>soft Xpansion</h3>
-        <p class="cv-meta">Sep 2019 – Jun 2022 · 2 positions</p>
+        <p class="cv-meta">Sep 2019 – Jun 2022 · 2 positions · 2 yrs 10 mos</p>
         <div class="cv-position">
           <h4>Business Analyst</h4>
           <p class="cv-date">Jan 2020 – Jun 2022</p>
@@ -1672,6 +1672,13 @@ class StatsGroup(RegisteredHttpUser):
         setTimeout(tick, delay);
       })();
     }
+
+    // Current job: keep the duration up to date (first and last month both count, as on LinkedIn)
+    [].forEach.call(document.querySelectorAll("[data-since]"), function (x) {
+      var from = x.dataset.since.split("-"), now = new Date();
+      var n = (now.getFullYear() - from[0]) * 12 + now.getMonth() + 2 - from[1], y = Math.floor(n / 12), m = n % 12;
+      x.textContent = [y && y + (y > 1 ? " yrs" : " yr"), m && m + (m > 1 ? " mos" : " mo")].filter(Boolean).join(" ");
+    });
 
     // Cover: looping `make test` run: pytest (API, data, mobile, UI), DeepEval (agents, LLM, RAG, voice),
     // AI agents with skills in a harness, Locust (load).
